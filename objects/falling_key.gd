@@ -1,8 +1,8 @@
 extends Sprite2D
 
-@export var fall_speed: float = 3.16 #time in video we finished
+@export var fall_speed: float = 10 #time in video we finished
 
-var init_y_pos: float = -360
+var init_y_pos: float = -730
 
 # true if falling key has passed the allowed input frame
 var has_passed: bool = false	
@@ -18,7 +18,7 @@ func _process(delta: float) -> void:
 	
 	#find out how long it takes for arrow to reach critical spot
 	if global_position.y > pass_threshold and not $Timer.is_stopped():
-		print($Timer.time_left)
+		# print($Timer.time_left - $Timer.time_left)
 		$Timer.stop()
 		has_passed = true
 
