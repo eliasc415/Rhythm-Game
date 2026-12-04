@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bg11ustf1e1rs"]
+
+[ext_resource type="Script" uid="uid://d26egl507am84" path="res://levels/game_ui.gd" id="1_451jp"]
+
+[node name="GameUI" type="Control" unique_id=882768293]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_451jp")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=727836615]
+
+[node name="ScoreLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=904177853]
+unique_name_in_owner = true
+offset_left = 28.0
+offset_top = 19.0
+offset_right = 397.0
+offset_bottom = 189.0
+theme_override_font_sizes/normal_font_size = 45
+text = "0 pts
+"
+scroll_active = false

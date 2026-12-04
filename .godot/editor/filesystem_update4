@@ -1,3 +1,7 @@
-res://objects/falling_key.gd
 res://objects/key_listener.gd
+res://control.tscn
+res://levels/game_ui.tscn
+res://objects/ScorePressText.tscn
 res://levels/game_level.tscn
+res://objects/falling_key.gd
+res://objects/score_press_text.gd

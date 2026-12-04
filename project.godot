@@ -15,14 +15,12 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Rythm Game"
-run/main_scene="res://lessons/space_level.tscn"
+run/main_scene="uid://b38esb7u6d425"
 config/features=PackedStringArray("4.6", "Forward Plus")
-config/icon="res://icon.png"
 
 [autoload]
 
-UITestPanel="*res://addons/gdpractice/tester/ui_test_panel.tscn"
-Metadata="*res://addons/gdpractice/practice_solutions/metadata.gd"
+Signals="*uid://bjb4m4jingy2e"
 
 [display]
 

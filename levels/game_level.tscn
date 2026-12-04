@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b38esb7u6d425"]
 
 [ext_resource type="PackedScene" uid="uid://bn6jqjtajjhy1" path="res://objects/key_listener.tscn" id="1_qc6i3"]
+[ext_resource type="PackedScene" uid="uid://bg11ustf1e1rs" path="res://levels/game_ui.tscn" id="2_sklrn"]
 
 [node name="GameLevel" type="Node2D" unique_id=1259695378]
 
@@ -25,3 +26,5 @@ key_name = "button_J"
 position = Vector2(200, 280)
 frame = 3
 key_name = "button_K"
+
+[node name="GameUI" parent="." unique_id=882768293 instance=ExtResource("2_sklrn")]

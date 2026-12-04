@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cmfve3muavol1"]
+
+[ext_resource type="Script" uid="uid://bjb4m4jingy2e" path="res://objects/signals.gd" id="1_3b8xj"]
+
+[node name="Signals" type="Node2D" unique_id=1716607422]
+script = ExtResource("1_3b8xj")
