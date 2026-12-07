@@ -1,6 +1,6 @@
 extends Sprite2D
 
-@export var fall_speed: float = 10 #time in video we finished
+@export var fall_speed: float = 5 #time in video we finished
 
 var init_y_pos: float = -730
 

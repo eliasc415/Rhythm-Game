@@ -1,3 +1,4 @@
+
 extends Sprite2D
 
 @onready var falling_key = preload("res://objects/falling_key.tscn")
@@ -6,56 +7,58 @@ extends Sprite2D
 
 var falling_key_queue: Array = []
 
-# If distance_from_pass is less than threshold, give that score
+# Hit thresholds
 var perfect_press_threshold: float = 30.0
 var great_press_threshold: float = 50.0
 var ok_press_threshold: float = 60.0
 var bad_press_threshold: float = 80.0
-# Otherwise, miss
 
+# Scores
 var perfect_press_score: float = 250.0
 var great_press_score: float = 100.0
 var ok_press_score: float = 50.0
 var bad_press_score: float = 10.0
 
-
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
-	# 1. Remove notes that have already passed the hit zone
+	# Remove notes that have already passed
 	while falling_key_queue.size() > 0 and falling_key_queue.front().has_passed:
 		var missed_key = falling_key_queue.pop_front()
-		# Optional: emit a miss signal here if you track misses/combo resets
 		missed_key.queue_free()
 
-	# 2. Check player input independently for the front-most active note
+	# Check player input
 	if Input.is_action_just_pressed(key_name) and falling_key_queue.size() > 0:
 		var target_key = falling_key_queue.front()
 
-		# Ensure pass_threshold and global_position.y are both in global coordinates
 		var hit_line_y: float = target_key.pass_threshold
 		var distance_from_pass: float = abs(hit_line_y - target_key.global_position.y)
 
+		var press_score_text: String = ""
+
 		if distance_from_pass < perfect_press_threshold:
 			Signals.IncrementScore.emit(perfect_press_score)
-			_consume_key(target_key)
+			press_score_text = "Sick!!"
+
 		elif distance_from_pass < great_press_threshold:
 			Signals.IncrementScore.emit(great_press_score)
-			_consume_key(target_key)
+			press_score_text = "Great!"
+
 		elif distance_from_pass < ok_press_threshold:
 			Signals.IncrementScore.emit(ok_press_score)
-			_consume_key(target_key)
+			press_score_text = "Ok.."
+
 		elif distance_from_pass < bad_press_threshold:
 			Signals.IncrementScore.emit(bad_press_score)
-			_consume_key(target_key)
+			press_score_text = "BAD"
+
 		else:
-			# Pressed too early: leave the note in the queue so the player can still hit it in time
-			pass
-			
-			
-			var st_inst = score_text.instantiate()
-			get_tree().get_root().call_deferred("add_child", st_inst)
-			st_inst.global_position = global_position + Vector2(0, 10)
-			
+			press_score_text = "Miss"
+
+		# Create score text for every result
+		var st_inst = score_text.instantiate()
+		get_tree().get_root().call_deferred("add_child", st_inst)
+		st_inst.global_position = global_position + Vector2(0, 10)
+		st_inst.SetTextInfo(press_score_text)
 
 
 func _consume_key(key_node) -> void:

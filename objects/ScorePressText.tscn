@@ -1,14 +1,42 @@
 [gd_scene format=3 uid="uid://d0tonmxgihi3f"]
 
 [ext_resource type="Script" uid="uid://b0xjhnap52xhn" path="res://objects/score_press_text.gd" id="1_6srmm"]
-[ext_resource type="Texture2D" uid="uid://xo1a4sy0mbx3" path="res://art/Good!.png" id="2_6srmm"]
+[ext_resource type="FontFile" uid="uid://bjqj45pt3n8yt" path="res://art/Diezy-qo72r.ttf" id="2_6srmm"]
 
-[sub_resource type="Animation" id="Animation_3ptc3"]
+[sub_resource type="Animation" id="Animation_br7wk"]
+resource_name = "Fall"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ScoreLevelText:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ScoreLevelText:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0009999999, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-75, 0), Vector2(-75, 10)]
+}
+
+[sub_resource type="Animation" id="Animation_llxec"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("TextureRect:modulate")
+tracks/0/path = NodePath("ScoreLevelText:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -20,62 +48,20 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("TextureRect:position")
+tracks/1/path = NodePath("ScoreLevelText:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-75, 0)]
+"values": [Vector2(-75, 10)]
 }
 
-[sub_resource type="Animation" id="Animation_4tghg"]
-resource_name = "fall"
-length = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("TextureRect:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("TextureRect:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(-75, 0), Vector2(-75, 10)]
-}
-tracks/2/type = "method"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath(".")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0.3),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"queue_free"
-}]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_x5lat"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gk83s"]
 _data = {
-&"RESET": SubResource("Animation_3ptc3"),
-&"fall": SubResource("Animation_4tghg")
+&"Fall": SubResource("Animation_br7wk"),
+&"RESET": SubResource("Animation_llxec")
 }
 
 [node name="ScorePressText" type="Control" unique_id=950359305]
@@ -87,13 +73,18 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_6srmm")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1968117994]
+[node name="ScoreLevelText" type="RichTextLabel" parent="." unique_id=192775398]
 layout_mode = 0
 offset_left = -75.0
-offset_right = 75.0
-offset_bottom = 50.0
-texture = ExtResource("2_6srmm")
+offset_top = 10.0
+offset_right = 76.0
+offset_bottom = 53.0
+theme_override_constants/outline_size = 4
+theme_override_fonts/normal_font = ExtResource("2_6srmm")
+theme_override_font_sizes/normal_font_size = 38
+bbcode_enabled = true
+text = "[center]Miss"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1771146735]
-libraries/ = SubResource("AnimationLibrary_x5lat")
-autoplay = &"fall"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=318114306]
+libraries/ = SubResource("AnimationLibrary_gk83s")
+autoplay = &"Fall"

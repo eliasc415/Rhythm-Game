@@ -1,6 +1,6 @@
 AnimationPlayer
-TextureRect
 RichTextLabel
+TextureRect
 CanvasLayer
 Timer
 Sprite2D
