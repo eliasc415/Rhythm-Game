@@ -19,14 +19,21 @@ var great_press_score: float = 100.0
 var ok_press_score: float = 50.0
 var bad_press_score: float = 10.0
 
+
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
-	# Remove notes that have already passed
+# 1. Only say "Miss" when a key goes past without being hit
 	while falling_key_queue.size() > 0 and falling_key_queue.front().has_passed:
 		var missed_key = falling_key_queue.pop_front()
 		missed_key.queue_free()
 
-	# Check player input
+		var miss_inst = score_text.instantiate()
+		get_tree().get_root().call_deferred("add_child", miss_inst)
+		miss_inst.global_position = global_position + Vector2(0, 10)
+		miss_inst.SetTextInfo("Miss")
+		Signals.ResetCombo.emit()
+
+# 2. Check player input (no "Miss" on key press)
 	if Input.is_action_just_pressed(key_name) and falling_key_queue.size() > 0:
 		var target_key = falling_key_queue.front()
 
@@ -38,32 +45,29 @@ func _process(delta: float) -> void:
 		if distance_from_pass < perfect_press_threshold:
 			Signals.IncrementScore.emit(perfect_press_score)
 			press_score_text = "Sick!!"
-
+			Signals.IncrementCombo.emit()
 		elif distance_from_pass < great_press_threshold:
 			Signals.IncrementScore.emit(great_press_score)
 			press_score_text = "Great!"
-
+			Signals.IncrementCombo.emit()
 		elif distance_from_pass < ok_press_threshold:
 			Signals.IncrementScore.emit(ok_press_score)
 			press_score_text = "Ok.."
-
+			Signals.IncrementCombo.emit()
 		elif distance_from_pass < bad_press_threshold:
 			Signals.IncrementScore.emit(bad_press_score)
 			press_score_text = "BAD"
+			Signals.IncrementCombo.emit()
 
-		else:
-			press_score_text = "Miss"
+# Only spawn popup and remove note if within a hit threshold
+		if press_score_text != "":
+			falling_key_queue.erase(target_key)
+			target_key.queue_free()
 
-		# Create score text for every result
-		var st_inst = score_text.instantiate()
-		get_tree().get_root().call_deferred("add_child", st_inst)
-		st_inst.global_position = global_position + Vector2(0, 10)
-		st_inst.SetTextInfo(press_score_text)
-
-
-func _consume_key(key_node) -> void:
-	falling_key_queue.erase(key_node)
-	key_node.queue_free()
+		var hit_inst = score_text.instantiate()
+		get_tree().get_root().call_deferred("add_child", hit_inst)
+		hit_inst.global_position = global_position + Vector2(0, 10)
+		hit_inst.SetTextInfo(press_score_text)
 
 
 func CreateFallingKey() -> void:

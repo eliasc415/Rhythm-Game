@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bg11ustf1e1rs"]
 
 [ext_resource type="Script" uid="uid://d26egl507am84" path="res://levels/game_ui.gd" id="1_451jp"]
+[ext_resource type="FontFile" uid="uid://bjqj45pt3n8yt" path="res://art/Diezy-qo72r.ttf" id="2_tpbhn"]
 
 [node name="GameUI" type="Control" unique_id=882768293]
 layout_mode = 3
@@ -19,7 +20,20 @@ offset_left = 28.0
 offset_top = 19.0
 offset_right = 397.0
 offset_bottom = 189.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/normal_font = ExtResource("2_tpbhn")
 theme_override_font_sizes/normal_font_size = 45
 text = "0 pts
 "
+scroll_active = false
+
+[node name="ComboLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=1830948814]
+offset_left = 28.0
+offset_top = 65.0
+offset_right = 397.0
+offset_bottom = 235.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/normal_font = ExtResource("2_tpbhn")
+theme_override_font_sizes/normal_font_size = 45
+text = "0x Combo"
 scroll_active = false

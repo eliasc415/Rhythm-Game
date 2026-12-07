@@ -1,4 +1,6 @@
-res://objects/score_press_text.gd
-res://objects/falling_key.gd
 res://objects/ScorePressText.tscn
 res://objects/key_listener.gd
+res://levels/game_level.tscn
+res://levels/game_ui.tscn
+res://levels/game_ui.gd
+res://objects/signals.gd
