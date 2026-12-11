@@ -20,7 +20,7 @@ func SetTextInfo(text: String):
 			color = "#7d7d7d"
 
 		"BAD":
-			color = "#ac3232"
+			color = "#87B6F5"
 
 		"Miss":
 			color = "#a4291c"

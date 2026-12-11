@@ -1,5 +1,6 @@
-Sprite2D
 AnimationPlayer
+Sprite2D
+WorldEnvironment
 RichTextLabel
 TextureRect
 CanvasLayer

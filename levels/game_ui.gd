@@ -13,12 +13,12 @@ func _ready() -> void:
 	
 func IncrementScore(incr: int):
 	score += incr
-	%ScoreLabel.text = " " + str(score) + " pts"
+	%ScoreLabe.text = " " + str(score) + " pts"
 
 func IncrementCombo():
 	combo_count += 1
-	%ComboLabel.text = " " + str(combo_count) + "x Combo"
+	$CanvasLayer/ComboLabel.text = " " + str(combo_count) + "x Combo"
 	
 func ResetCombo():
 	combo_count = 0
-	%ComboLabel.text = ""
+	$CanvasLayer/ComboLabel.text = ""
