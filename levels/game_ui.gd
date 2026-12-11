@@ -13,7 +13,7 @@ func _ready() -> void:
 	
 func IncrementScore(incr: int):
 	score += incr
-	%ScoreLabe.text = " " + str(score) + " pts"
+	%ScoreLabel.text = " " + str(score) + " pts"
 
 func IncrementCombo():
 	combo_count += 1

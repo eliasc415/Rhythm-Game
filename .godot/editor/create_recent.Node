@@ -1,5 +1,8 @@
-AnimationPlayer
+AudioStreamPlayer2D
+ColorRect
+Polygon2D
 Sprite2D
+AnimationPlayer
 WorldEnvironment
 RichTextLabel
 TextureRect

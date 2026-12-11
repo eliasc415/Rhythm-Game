@@ -1,6 +1,6 @@
-res://objects/key_listener.tscn
-res://objects/key_listener.gd
+res://objects/level_editor.tscn
+res://objects/level_editor.gd
 res://levels/game_level.tscn
-res://levels/game_ui.tscn
+res://objects/key_listener.gd
+res://objects/signals.gd
 res://levels/game_ui.gd
-res://objects/score_press_text.gd

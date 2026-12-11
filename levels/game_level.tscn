@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://b38esb7u6d425"]
 
-[ext_resource type="Texture2D" uid="uid://csohi8p1ecui6" path="res://art/1200px-Untitled-1-Recovered.webp" id="1_d65c1"]
+[ext_resource type="Texture2D" uid="uid://d501tt3wwrdr" path="res://art/Background.png" id="1_n0b0m"]
 [ext_resource type="PackedScene" uid="uid://bn6jqjtajjhy1" path="res://objects/key_listener.tscn" id="1_qc6i3"]
 [ext_resource type="PackedScene" uid="uid://bg11ustf1e1rs" path="res://levels/game_ui.tscn" id="2_sklrn"]
+[ext_resource type="PackedScene" uid="uid://dxjlbdn1s3i4y" path="res://objects/level_editor.tscn" id="4_n0b0m"]
 
 [sub_resource type="Environment" id="Environment_n0b0m"]
 background_mode = 3
@@ -11,9 +12,16 @@ glow_enabled = true
 [node name="GameLevel" type="Node2D" unique_id=1259695378]
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1347663323]
-position = Vector2(-3.375061, -153.04953)
-scale = Vector2(1.5939583, 1.4093189)
-texture = ExtResource("1_d65c1")
+position = Vector2(-0.4000392, -150.484)
+scale = Vector2(0.9995833, 0.9972519)
+texture = ExtResource("1_n0b0m")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=889084261]
+offset_left = -249.0
+offset_top = -692.0
+offset_right = 248.0
+offset_bottom = 390.0
+color = Color(0, 0, 0, 0.606)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2131283953]
 position = Vector2(0, -150)
@@ -41,3 +49,7 @@ key_name = "button_K"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=369091721]
 environment = SubResource("Environment_n0b0m")
+
+[node name="MusicPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1359202036]
+
+[node name="LevelEditor" parent="." unique_id=1211408758 instance=ExtResource("4_n0b0m")]

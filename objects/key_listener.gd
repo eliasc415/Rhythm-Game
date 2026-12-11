@@ -21,6 +21,7 @@ var bad_press_score: float = 10.0
 
 func _ready(): 
 	$GlowOverlay.frame = frame + 4
+	Signals.CreateFallingKey.connect(CreateFallingKey)
 
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
@@ -28,6 +29,9 @@ func _process(delta: float) -> void:
 	while falling_key_queue.size() > 0 and falling_key_queue.front().has_passed:
 		var missed_key = falling_key_queue.pop_front()
 		missed_key.queue_free()
+		
+	if Input.is_action_just_pressed(key_name) and falling_key_queue.size() > 0:
+		Signals.keyListenerPress.emit(key_name, frame)
 
 		var miss_inst = score_text.instantiate()
 		get_tree().get_root().call_deferred("add_child", miss_inst)
@@ -75,14 +79,15 @@ func _process(delta: float) -> void:
 		hit_inst.SetTextInfo(press_score_text)
 
 
-func CreateFallingKey() -> void:
-	var fk_inst = falling_key.instantiate()
-	get_tree().get_root().call_deferred("add_child", fk_inst)
-	fk_inst.Setup(position.x, frame + 4)
-	falling_key_queue.push_back(fk_inst)
+func CreateFallingKey(button_name: String ) -> void:
+	if button_name == key_name: 
+		var fk_inst = falling_key.instantiate()
+		get_tree().get_root().call_deferred("add_child", fk_inst)
+		fk_inst.Setup(position.x, frame + 4)
+		falling_key_queue.push_back(fk_inst)
 
 
 func _on_random_spawn_timer_timeout() -> void:
-	CreateFallingKey()
+	#CreateFallingKey()
 	$RandomSpawnTimer.wait_time = randf_range(0.4, 3.0)
 	$RandomSpawnTimer.start()
